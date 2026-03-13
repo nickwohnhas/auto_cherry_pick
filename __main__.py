@@ -2,14 +2,10 @@ from auto_cherry_pick import AutoCherryPick
 
 
 if __name__ == '__main__':
-  auto_cherry_picker = AutoCherryPick()
-  auto_cherry_picker.checkout_release_branch()
-  # branch off of new branch
-  auto_cherry_picker.checkout_new_branch()
+  auto_cherry_picker = AutoCherryPick(base_branch='master', 
+                                      feature_branch='801_conservationist_email', 
+                                      receiving_branch='release_candidate_260217')
+  auto_cherry_picker.copy_commits_to_branch()
   
-  commit_list = auto_cherry_picker.get_commit_list()
-  
-  for commit in commit_list:
-    auto_cherry_picker.cherry_pick(commit)
   
   print("Done!")
