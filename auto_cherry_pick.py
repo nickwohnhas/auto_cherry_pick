@@ -29,12 +29,12 @@ class AutoCherryPick:
     self.pull_branch(self.receiving_branch)
     
     # branch off the release candidate
-    self.checkout_new_branch(f"cherry_pick_{self.receiving_branch}")
+    self.checkout_new_branch(f"cherry_pick_{self.feature_branch}_to_{self.receiving_branch}")
   
     for commit in commit_list:
       self.cherry_pick(commit)
 
-    self.set_upstream_branch(f"cherry_pick_{self.receiving_branch}")
+    self.set_upstream_branch(f"cherry_pick_{self.feature_branch}_to_{self.receiving_branch}")
 
   def checkout_existing_branch(self, branch):
     subprocess.call(['git', 'checkout', branch])
